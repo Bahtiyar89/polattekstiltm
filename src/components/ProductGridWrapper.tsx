@@ -1,10 +1,11 @@
 import React, { ReactElement, useCallback, useEffect, useState } from "react";
-import customFetch from "../axios/custom";
+//import customFetch from "../axios/custom";
 import { useAppDispatch, useAppSelector } from "../hooks";
 import {
   setShowingProducts,
   setTotalProducts,
 } from "../features/shop/shopSlice";
+import data from '../data/db.json';
 
 const ProductGridWrapper = ({
   searchQuery,
@@ -34,9 +35,14 @@ const ProductGridWrapper = ({
       if (!query || query.length === 0) {
         query = "";
       }
-      const response = await customFetch("/products");
-      const allProducts = await response.data;
-      let searchedProducts = allProducts.filter((product: Product) =>
+     // const response = await customFetch("/products");
+      const allProducts = data;// await response.data;
+    
+
+      console.log("allProducts",allProducts);
+        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // @ts-ignore
+      let searchedProducts = allProducts.products.filter((product: Product) =>
         product.title.toLowerCase().includes(query.toLowerCase())
       );
 
